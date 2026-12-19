@@ -11,7 +11,7 @@ export const profile = {
     'Desenvolvo com React, Next.js e Vue.js no Poder360. No dia a dia, isso vai de landing pages, sistemas internos e fluxos de pagamento a mapas com dados públicos.',
   status: 'Aberta a vagas em Brasília (presencial/híbrido) e remoto',
   about: [
-    'Trabalho como desenvolvedora front-end no Poder360, em Brasília, com React, Next.js e Vue.js. Já fiz de tudo um pouco: sistemas internos, assinaturas e checkout, páginas institucionais e um sistema de monitoramento com mapas interativos. Quando o projeto pede, também mexo com PHP, WordPress e back-end em Python.',
+    'Trabalho como desenvolvedora front-end no Poder360, em Brasília, com React, Next.js e Vue.js. Já fiz de tudo um pouco: landing pages, sistemas internos, assinaturas e checkout, páginas institucionais e um sistema de monitoramento com mapas interativos. Quando o projeto pede, também mexo com PHP, WordPress e back-end em Python.',
     'Antes do front-end passei por bootcamps de full stack e de ciência de dados, e estagiei na perícia criminal tecnológica da Polícia Civil do DF. Sigo cursando Ciência da Computação. Leio e escrevo documentação técnica em inglês.',
   ],
   facts: [
