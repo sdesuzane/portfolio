@@ -22,7 +22,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/mariasuzane/',
     // TODO: coloque seu usuário do GitHub (ex.: 'https://github.com/seuusuario')
-    github: '',
+    github: 'https://github.com/sdesuzane',
     // TODO: coloque seu e-mail público (ex.: 'voce@email.com')
     email: '',
   },
