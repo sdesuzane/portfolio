@@ -8,11 +8,11 @@ export const profile = {
   location: 'Brasília, DF',
   headline: 'Interfaces que funcionam bem e ficam bonitas.',
   intro:
-    'Desenvolvedora front-end no Poder360. Levo landing pages e sistemas web do código à publicação, em parceria com design, com React, Next.js e Vue.js.',
+    'Desenvolvo com React, Next.js e Vue.js no Poder360. No dia a dia, isso vai de landing pages, sistemas internos e fluxos de pagamento a mapas com dados públicos.',
   status: 'Aberta a vagas em Brasília (presencial/híbrido) e remoto',
   about: [
-    'Sou desenvolvedora front-end no Poder360, em Brasília. Desenvolvo landing pages e sistemas web do código à publicação, em parceria com o time de design e sob supervisão técnica. Também atuo com PHP e WordPress quando o projeto pede, e entro no back-end quando é preciso.',
-    'Minha trajetória passou por bootcamps, perícia criminal tecnológica na Polícia Civil do DF e ciência de dados antes de chegar ao front-end. Isso me deu o hábito de investigar a fundo, documentar bem e cuidar do detalhe. Leio e escrevo documentação técnica em inglês.',
+    'Trabalho como desenvolvedora front-end no Poder360, em Brasília, com React, Next.js e Vue.js. Já fiz de tudo um pouco: sistemas internos, assinaturas e checkout, páginas institucionais e um sistema de monitoramento com mapas interativos. Quando o projeto pede, também mexo com PHP, WordPress e back-end em Python.',
+    'Antes do front-end passei por bootcamps de full stack e de ciência de dados, e estagiei na perícia criminal tecnológica da Polícia Civil do DF. Sigo cursando Ciência da Computação. Leio e escrevo documentação técnica em inglês.',
   ],
   facts: [
     { label: 'Atualmente', value: 'Front-end Jr. II no Poder360' },
@@ -21,10 +21,8 @@ export const profile = {
   ],
   links: {
     linkedin: 'https://www.linkedin.com/in/mariasuzane/',
-    // TODO: coloque seu usuário do GitHub (ex.: 'https://github.com/seuusuario')
     github: 'https://github.com/sdesuzane',
-    // TODO: coloque seu e-mail público (ex.: 'voce@email.com')
-    email: '',
+    email: 'suzaane97@gmail.com',
   },
 }
 
@@ -48,22 +46,22 @@ export const experience = [
     period: 'jan. 2026 — atual',
     place: 'Brasília · Presencial',
     points: [
-      'Desenvolvo e mantenho landing pages e interfaces com React, Next.js e Vue.js, com supervisão técnica e validação do time de design.',
+      'Continuo desenvolvendo e mantendo interfaces e páginas com React, Next.js e Vue.js.',
       'Lidero o refinamento e a refatoração de um sistema de monitoramento com mapas interativos (Leaflet) e visualização de dados públicos.',
       'Atuo no back-end sempre que necessário.',
     ],
   },
   {
     company: 'Poder360',
-    role: 'Desenvolvedora Front-end Jr.',
+    role: 'Desenvolvedora Front-end Jr I.',
     period: 'jun. 2025 — dez. 2025',
     place: 'Brasília · Híbrido',
     points: [
-      'Landing pages do Poder Monitor, Poder Drive, projetos especiais e inscrições do programa de trainees, em React, PHP e JavaScript.',
+      'Landing pages do Poder Monitor, Poder Drive, projetos especiais, Conteúdo de Marca, Conteúdo Patrocinado, Painel de Geração de Energia e inscrições do programa de trainees, em React, PHP e JavaScript.',
       'Sistema de campanhas do time de OPEC com Next.js e styled-components.',
       'Sistema de doações por assinatura com Vue.js e Tailwind CSS.',
-      'Manutenção de páginas e código PHP no WordPress, incluindo fluxos de checkout com meios de pagamento.',
-      'Trabalho conjunto com design, editorial e comercial para cumprir prazos.',
+      'Manutenção de páginas e código PHP no WordPress.',
+      'Trabalho próximo dos times editorial e comercial para cumprir prazos.',
     ],
   },
   {
@@ -238,5 +236,5 @@ export const certifications = [
   'Desenvolvimento Web Moderno · Udemy (2023)',
   'Git e GitHub do básico ao avançado · Udemy (2023)',
   'Python, Pandas, SQL, PySpark e Machine Learning · Udemy (2024)',
-  'D&A AWS · Ciência de Dados · Udemy (2024)',
+  'D&A AWS · Ciência de Dados · Udemy x Compass UOL (2024)',
 ]
