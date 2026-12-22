@@ -392,3 +392,10 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   .topbar nav.open a { padding: 12px 16px; font-size: 16px; }
 }
 
+
+/* botões do topo no celular: principal em cima, os outros dois meio a meio */
+@media (max-width: 520px) {
+  .hero .cta { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero .cta .btn { justify-content: center; padding-inline: 8px; white-space: nowrap; }
+  .hero .cta .btn.primary { grid-column: 1 / -1; }
+}
