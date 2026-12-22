@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 .claude
+
+# originais das imagens convertidas para WebP
+originais
