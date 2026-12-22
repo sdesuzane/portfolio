@@ -32,6 +32,22 @@ function SectionHead({ index, title, id, hideTitle = false }) {
   )
 }
 
+// SVG em vez de caractere: no celular o "☀" vira emoji
+function ThemeIcon({ dark }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      {dark ? (
+        <>
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </>
+      ) : (
+        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+      )}
+    </svg>
+  )
+}
+
 function Header({ theme, toggleTheme }) {
   const { lang, setLang, t } = useLang()
   const active = useActiveSection(SPY_IDS)
@@ -67,7 +83,7 @@ function Header({ theme, toggleTheme }) {
           </button>
         </div>
         <button className="theme-btn" onClick={toggleTheme} aria-label={t.themeLabel}>
-          {theme === 'dark' ? '☀' : '☾'}
+          <ThemeIcon dark={theme === 'dark'} />
         </button>
         <a className="nav-cta" href="#contato">
           {t.contactBtn}
@@ -116,6 +132,9 @@ function Hero() {
         </a>
         <a className="btn" href="#contato">
           {t.letsTalk}
+        </a>
+        <a className="btn" href={`${import.meta.env.BASE_URL}${t.cvFile}`} download>
+          {t.downloadCv} <span aria-hidden>↓</span>
         </a>
       </div>
       </div>
