@@ -7,18 +7,15 @@
   <rect width="800" height="500" fill="url(#bg)"/>
   <circle cx="720" cy="40" r="170" fill="#8b7bff" opacity=".12"/>
   <circle cx="70" cy="470" r="150" fill="#ff7ab8" opacity=".10"/>
-  <!-- janela -->
   <rect x="40" y="36" width="720" height="428" rx="18" fill="#12121a" stroke="#ffffff" stroke-opacity=".09"/>
   <circle cx="68" cy="62" r="5" fill="#ff7ab8"/><circle cx="86" cy="62" r="5" fill="#8b7bff" opacity=".8"/><circle cx="104" cy="62" r="5" fill="#ffffff" opacity=".25"/>
   <rect x="140" y="54" width="180" height="16" rx="8" fill="#ffffff" opacity=".07"/>
-  <!-- sidebar -->
   <rect x="40" y="84" width="150" height="380" fill="#ffffff" opacity=".025"/>
   <rect x="62" y="108" width="106" height="12" rx="6" fill="url(#g)"/>
   <rect x="62" y="140" width="86" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
   <rect x="62" y="164" width="96" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
   <rect x="62" y="188" width="72" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
   <rect x="62" y="212" width="90" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
-  <!-- KPIs -->
   <g>
     <rect x="212" y="104" width="160" height="78" rx="14" fill="#ffffff" opacity=".04" stroke="#fff" stroke-opacity=".08"/>
     <rect x="228" y="120" width="56" height="8" rx="4" fill="#ffffff" opacity=".25"/>
@@ -31,14 +28,12 @@
     <rect x="580" y="140" width="108" height="22" rx="6" fill="url(#g)"/>
     <circle cx="716" cy="143" r="12" fill="none" stroke="#3ddc97" stroke-width="4"/>
   </g>
-  <!-- gráfico de linha -->
   <rect x="212" y="200" width="336" height="244" rx="14" fill="#ffffff" opacity=".04" stroke="#fff" stroke-opacity=".08"/>
   <rect x="228" y="216" width="88" height="9" rx="4.5" fill="#ffffff" opacity=".25"/>
   <g stroke="#fff" stroke-opacity=".07"><path d="M228 270H532M228 320H532M228 370H532M228 410H532"/></g>
   <path d="M228 400 C 270 380, 290 300, 330 310 S 400 250, 440 270 S 500 230, 532 236 L532 420 L228 420Z" fill="url(#area)"/>
   <path d="M228 400 C 270 380, 290 300, 330 310 S 400 250, 440 270 S 500 230, 532 236" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
   <circle cx="440" cy="270" r="6" fill="#0b0b10" stroke="#ff7ab8" stroke-width="3"/>
-  <!-- barras -->
   <rect x="564" y="200" width="176" height="244" rx="14" fill="#ffffff" opacity=".04" stroke="#fff" stroke-opacity=".08"/>
   <rect x="580" y="216" width="70" height="9" rx="4.5" fill="#ffffff" opacity=".25"/>
   <g fill="url(#g)">
@@ -48,7 +43,6 @@
     <rect x="680" y="338" width="22" height="86" rx="5" opacity=".8"/>
     <rect x="712" y="304" width="22" height="120" rx="5" opacity=".9"/>
   </g>
-  <!-- selo de comprovante -->
   <g transform="translate(600 250)">
     <rect width="126" height="30" rx="15" fill="#3ddc97" opacity=".14" stroke="#3ddc97" stroke-opacity=".5"/>
     <path d="M18 15l5 5 9-10" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>

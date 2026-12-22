@@ -1,12 +1,5 @@
-// ============================================================
-//  VERSÃO EM INGLÊS. Sobrescreve só os textos de data.js.
-//  Imagens, links e tags continuam vindo de data.js.
-//  Projetos são ligados pelo título em português (chave).
-// ============================================================
-
 export const profileEn = {
   role: 'Front-end Developer',
-  location: 'Brasília, Brazil',
   headline: 'Interfaces that work well and look good.',
   intro:
     'Front-end developer at Poder360. I work with React, Next.js and Vue.js on systems, pages and data-driven interfaces.',
@@ -86,7 +79,7 @@ export const projectsEn = {
     subtitle: 'The stability of the Brazilian system in real time',
     summary:
       "Special page in partnership with Eneva, with an analysis of how thermal generation ensures the country's energy security, based on ONS data. The highlight is the 3D map of Brazil at the top.",
-    tags: ['JavaScript', 'Data visualization'],
+    tags: ['React', 'Data visualization'],
   },
   'Projetos especiais': {
     title: 'Special projects',

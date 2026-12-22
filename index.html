@@ -8,6 +8,15 @@
       name="description"
       content="Portfólio de Suzane Nascimento, desenvolvedora front-end em Brasília. React, Next.js, Vue.js, landing pages e sistemas web."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://sdesuzane.github.io/portfolio/" />
+    <meta property="og:title" content="Suzane Nascimento — Desenvolvedora Front-end" />
+    <meta property="og:description" content="Oi, eu sou a Suzane! Desenvolvo interfaces bonitas e funcionais." />
+    <meta property="og:image" content="https://sdesuzane.github.io/portfolio/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b10" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0b10'/><text x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' font-style='italic' fill='%23ff7ab8'>s</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +26,6 @@
       rel="stylesheet"
     />
     <script>
-      // aplica o tema antes de pintar, evitando flash
       try {
         var t = localStorage.getItem('theme')
         if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'

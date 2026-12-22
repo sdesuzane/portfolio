@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLang } from './i18n.jsx'
 
-// Crachá de dev pendurado numa fita, com física (verlet) feita à mão: dá pra
-// arrastar, soltar e ver balançar. Sem dependências.
 const CARD_W = 240
 const CARD_H = 372
 const SEGMENTS = 8
@@ -11,7 +9,7 @@ const DAMPING = 0.994
 const ITER = 16
 
 export default function Badge() {
-  const { lang, c } = useLang()
+  const { c } = useLang()
   const { profile } = c
   const stageRef = useRef(null)
   const cardRef = useRef(null)
@@ -26,7 +24,7 @@ export default function Badge() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let w = 0, h = 0, seg = 24, seg0 = 24
-    let pts = [] // fita (0..SEGMENTS) + ponto de baixo do crachá (último)
+    let pts = []
     let drag = null
     let raf = 0
     let visible = true
@@ -63,14 +61,12 @@ export default function Badge() {
         p.y += vy + GRAVITY
       }
       const top = pts[SEGMENTS], q = pts[n - 1]
-      // a fita estica enquanto você puxa o crachá para longe, e volta ao normal ao soltar
       let target = seg0
       if (drag) {
         const need = Math.hypot(drag.x - w / 2, drag.y + 10) - CARD_H / 2
         target = Math.max(seg0, (need / SEGMENTS) * 1.03)
       }
       seg += (target - seg) * (drag ? 0.2 : 0.12)
-      // limites = a janela inteira (em coordenadas do palco), não só o palco
       const r = stage.getBoundingClientRect()
       const minX = 24 - r.left
       const maxX = document.documentElement.clientWidth - r.left - 24
@@ -85,7 +81,6 @@ export default function Badge() {
           const dx = (drag.x - cx) * 0.25, dy = (drag.y - cy) * 0.25
           top.x += dx; top.y += dy; q.x += dx; q.y += dy
         }
-        // paredes e chão = bordas da janela, para o crachá não sumir da tela
         for (const p of [top, q]) {
           if (p.x < minX) p.x = minX
           if (p.x > maxX) p.x = maxX
@@ -196,10 +191,8 @@ export default function Badge() {
     }
   }, [])
 
-  const pt = lang === 'pt'
   return (
     <div className="lanyard" ref={stageRef}>
-      {/* a foto tem fundo branco gravado: este filtro transforma o branco em transparente (usado só no tema escuro) */}
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
         <filter id="id-cutout" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5.3 -17.9 -1.8 0 24.25" />
@@ -214,7 +207,7 @@ export default function Badge() {
         <div className="id-shine" aria-hidden="true" />
         <div className="id-inner">
           <div className="id-top mono">
-            <span><b className="pulse" />{pt ? 'DEV PASS' : 'DEV PASS'}</span>
+            <span><b className="pulse" />DEV PASS</span>
             <span>{new Date().getFullYear()}</span>
           </div>
           <div className="id-photo">

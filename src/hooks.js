@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Revela o elemento quando entra na tela (uma vez só)
 export function useReveal() {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
@@ -23,7 +22,6 @@ export function useReveal() {
   return [ref, shown]
 }
 
-// Seção ativa para destacar o menu
 export function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0])
   useEffect(() => {

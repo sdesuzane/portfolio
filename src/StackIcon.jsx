@@ -1,5 +1,3 @@
-// Ícones da stack: logos do Simple Icons (via jsDelivr), pintados por máscara CSS.
-// Cor da marca quando aparece bem nos dois temas; nas marcas escuras, a cor do texto.
 const ICONS = {
   React: ['react', '#149eca'],
   'Next.js': ['nextdotjs'],
@@ -26,7 +24,6 @@ const ICONS = {
   'Google Ad Manager': ['googleads', '#4285f4'],
 }
 
-// pílula com logo + nome
 export default function StackIcon({ name }) {
   const [slug, color] = ICONS[name] || []
   return (
@@ -38,7 +35,6 @@ export default function StackIcon({ name }) {
           style={{ '--icon': `url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${slug}.svg)`, color }}
         />
       ) : (
-        // sem logo (ex.: design responsivo): desenho de tela + celular
         <svg className="skill-svg" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 4h14v4M3 4v11h9M7 19h5" />
           <rect x="15" y="10" width="7" height="11" rx="1.5" />

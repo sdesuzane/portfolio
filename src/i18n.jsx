@@ -20,8 +20,6 @@ function initialLang() {
   return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'
 }
 
-// tempo desde 'AAAA-MM' até hoje, contando o mês de entrada (como o LinkedIn),
-// só em anos completos: "1+ ano", "2+ anos" / "1+ year", "2+ years"
 function tenure(since, lang, now = new Date()) {
   const [y0, m0] = since.split('-').map(Number)
   const total = (now.getFullYear() - y0) * 12 + (now.getMonth() + 1 - m0) + 1
@@ -33,13 +31,11 @@ function tenure(since, lang, now = new Date()) {
   return `${y}+ ${unit}`
 }
 
-// formado? (a partir do dia da formatura, 00h do horário local)
 function isGraduated(now = new Date()) {
   const [y, m, d] = pt.graduationDate.split('-').map(Number)
   return now >= new Date(y, m - 1, d)
 }
 
-// cards de números em "Sobre": todos calculados, nada para editar à mão
 function buildStats(lang) {
   const t = ui[lang]
   const done = isGraduated()
@@ -52,14 +48,12 @@ function buildStats(lang) {
   ]
 }
 
-// depois de formada, "Sigo cursando…" vira "Sou formada…"
 function adjustAbout(profile, lang) {
   if (!isGraduated()) return profile
   const t = ui[lang]
   return { ...profile, about: profile.about.map((p) => p.replace(t.studyingNow, t.studyingDone)) }
 }
 
-// monta o conteúdo no idioma escolhido (em inglês, sobrescreve só os textos)
 function build(lang) {
   if (lang === 'pt') {
     const { profile, stack, experience, projects, education, certifications } = pt

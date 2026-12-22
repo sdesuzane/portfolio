@@ -1,11 +1,6 @@
-// ============================================================
-//  TODO O CONTEÚDO DO SITE ESTÁ AQUI. Edite este arquivo e pronto.
-// ============================================================
-
 export const profile = {
   name: 'Suzane Nascimento',
   role: 'Desenvolvedora Front-end',
-  location: 'Brasília, DF',
   headline: 'Interfaces que funcionam bem e ficam bonitas.',
   intro:
     'Desenvolvedora front-end no Poder360. Trabalho com React, Next.js e Vue.js em sistemas, páginas e interfaces com dados.',
@@ -22,18 +17,12 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/mariasuzane/',
     github: 'https://github.com/sdesuzane',
-    // O e-mail NÃO fica no código. O formulário de contato envia pelo Formspree,
-    // que encaminha para o seu e-mail. Para trocar de formulário, mude a URL abaixo.
     formEndpoint: 'https://formspree.io/f/mwlbrjkk',
   },
 }
 
-// ---- Números do card em "Sobre": tudo calculado sozinho ----
-// Mês de entrada no Poder360 (AAAA-MM): o tempo de casa se atualiza sozinho.
 export const tenureSince = '2025-03'
-// Frameworks que você usa: ao adicionar um aqui, o card conta e lista automaticamente.
 export const frameworks = ['React', 'Next.js', 'Vue.js', 'Angular']
-// Data da formatura (AAAA-MM-DD): a partir dela o card muda para "Graduada".
 export const graduationDate = '2027-03-30'
 
 export const stack = [
@@ -79,14 +68,6 @@ export const experience = [
   },
 ]
 
-// ------------------------------------------------------------
-//  PROJETOS — é só preencher.
-//  image: coloque o arquivo em /public/projects/ e use '/projects/nome.png'
-//         (sem imagem, aparece um placeholder com gradiente)
-//  summary: o resumo do que é
-//  links: { live: 'url do site', repo: 'url do repositório' }
-//  carousel: true => aparece no carrossel; os demais ficam em "Ver todos"
-// ------------------------------------------------------------
 export const projects = [
   {
     carousel: true,

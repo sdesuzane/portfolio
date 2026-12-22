@@ -7,7 +7,6 @@ import StackIcon from './StackIcon.jsx'
 import { isValidEmail } from './email.js'
 
 const NAV_IDS = ['sobre', 'projetos', 'experiencia', 'stack', 'formacao']
-// inclui topo e contato (sem link no menu) para o destaque não ficar preso na seção anterior
 const SPY_IDS = ['top', ...NAV_IDS, 'contato']
 
 function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
@@ -24,7 +23,7 @@ function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest 
   )
 }
 
-function SectionHead({ index, title, id, hideTitle = false }) {
+function SectionHead({ title, id, hideTitle = false }) {
   return (
     <Reveal as="header" className={`section-head${hideTitle ? ' is-hidden' : ''}`}>
       <h2 id={id} className={hideTitle ? 'sr-only' : undefined}>{title}</h2>
@@ -32,7 +31,6 @@ function SectionHead({ index, title, id, hideTitle = false }) {
   )
 }
 
-// SVG em vez de caractere: no celular o "☀" vira emoji
 function ThemeIcon({ dark }) {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -148,14 +146,13 @@ function About() {
   const { profile, stats } = c
   return (
     <section id="sobre" className="section about" aria-labelledby="t-sobre">
-      <SectionHead index="01" title={t.about} id="t-sobre" />
+      <SectionHead title={t.about} id="t-sobre" />
       <div className="about-top">
         <Reveal className="about-photo">
           <Portrait
             src={`${import.meta.env.BASE_URL}foto-corpo.webp`}
             reveal={`${import.meta.env.BASE_URL}lux-cut.webp`}
             alt={t.portraitAlt(profile.name)}
-            hint={t.portraitHint}
           />
         </Reveal>
         <div className="about-grid">
@@ -221,7 +218,6 @@ function ProjectLinks({ links, focusable = true }) {
   )
 }
 
-// Janela com o texto completo do projeto (<dialog> nativo: Esc fecha e o foco fica preso nela)
 function ProjectDialog({ project, onClose }) {
   const { t } = useLang()
   const ref = useRef(null)
@@ -274,8 +270,6 @@ function ProjectDialog({ project, onClose }) {
   )
 }
 
-// Carrossel 3D (coverflow): o projeto do centro fica de frente e os vizinhos giram para os lados.
-// Setas, teclado (← →), arrastar com o mouse/dedo e clique nos cards laterais.
 function Projects() {
   const { t, c } = useLang()
   const list = c.projects.filter((p) => p.carousel)
@@ -287,7 +281,6 @@ function Projects() {
   const opened = c.projects.find((p) => p.title === openTitle)
   const drag = useRef({ x: 0, down: false, moved: false })
   const go = (d) => setIdx((i) => (i + d + n) % n)
-  // posição relativa ao centro, pelo caminho mais curto (o carrossel dá a volta)
   const rel = (i) => {
     let o = (i - idx) % n
     if (o > n / 2) o -= n
@@ -316,7 +309,7 @@ function Projects() {
 
   return (
     <section id="projetos" className="section" aria-labelledby="t-projetos">
-      <SectionHead index="02" title={t.projects} id="t-projetos" />
+      <SectionHead title={t.projects} id="t-projetos" />
 
       <Reveal className="coverflow">
         <div
@@ -418,7 +411,7 @@ function Experience() {
   const { t, c } = useLang()
   return (
     <section id="experiencia" className="section" aria-labelledby="t-exp">
-      <SectionHead index="03" title={t.experience} id="t-exp" />
+      <SectionHead title={t.experience} id="t-exp" />
       <ol className="timeline">
         {c.experience.map((e, i) => (
           <Reveal as="li" key={i} delay={i * 60}>
@@ -448,7 +441,7 @@ function Stack() {
   const all = c.stack.flatMap((g) => g.items)
   return (
     <section id="stack" className="section" aria-labelledby="t-stack">
-      <SectionHead index="04" title={t.stack} id="t-stack" />
+      <SectionHead title={t.stack} id="t-stack" />
       <div className="marquee" aria-hidden="true">
         <div>
           {[...all, ...all].map((item, i) => (
@@ -476,43 +469,51 @@ function Stack() {
 
 function Education() {
   const { t, c } = useLang()
+  const certs = c.certifications
+    .map((cert) => {
+      const [, name, school = '', year = ''] = cert.match(/^(.*) · (.*?)\s*\((\d{4})\)$/) ?? [null, cert]
+      return { name: name.trim(), school, year }
+    })
+    .sort((a, b) => b.year - a.year)
   return (
     <section id="formacao" className="section" aria-labelledby="t-form">
-      <SectionHead index="05" title={t.education} id="t-form" />
+      <SectionHead title={t.education} id="t-form" />
       <div className="edu">
-        <div>
-          {c.education.map((e, i) => (
-            <Reveal key={i} delay={i * 60} className="edu-item">
-              <span className="mono eyebrow">{e.period}</span>
-              <h3>{e.title}</h3>
-              <p>
-                {e.place} — {e.note}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal delay={120} className="certs">
-          <h3 className="mono eyebrow">{t.certs}</h3>
-          <ul>
-            {c.certifications.map((cert) => (
-              <li key={cert}>{cert}</li>
-            ))}
-          </ul>
-        </Reveal>
+        {c.education.map((e, i) => (
+          <Reveal key={i} delay={i * 60} className="edu-item">
+            <span className="mono eyebrow">{e.period}</span>
+            <h3>{e.title}</h3>
+            <p>
+              {e.place} — {e.note}
+            </p>
+          </Reveal>
+        ))}
       </div>
+      <Reveal className="certs">
+        <h3>{t.certs}</h3>
+        <ul>
+          {certs.map((cert) => (
+            <li key={cert.name}>
+              <span className="cert-year mono">{cert.year}</span>
+              <strong>{cert.name}</strong>
+              <span className="cert-school">{cert.school}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   )
 }
 
 function ContactForm({ endpoint }) {
   const { t } = useLang()
-  const [status, setStatus] = useState('idle') // idle | sending | invalid | ok | error
+  const [status, setStatus] = useState('idle')
 
   async function onSubmit(e) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (data.get('_gotcha')) return // anti-spam: campo oculto preenchido por robôs
+    if (data.get('_gotcha')) return
     setStatus('sending')
     if (!(await isValidEmail(data.get('email').trim()))) {
       setStatus('invalid')
@@ -570,7 +571,7 @@ function Contact() {
   const { linkedin, github, formEndpoint } = c.profile.links
   return (
     <section id="contato" className="section contact" aria-labelledby="t-contato">
-      <SectionHead index="06" title={t.contact} id="t-contato" hideTitle />
+      <SectionHead title={t.contact} id="t-contato" hideTitle />
       <Reveal as="p" className="big">
         {t.contactLead}
         <br />
@@ -597,7 +598,6 @@ export default function App() {
   const [theme, toggleTheme] = useTheme()
   const { t, c } = useLang()
 
-  // brilho que segue o cursor
   useEffect(() => {
     if (matchMedia('(pointer: coarse)').matches) return
     const move = (e) => {
@@ -625,6 +625,20 @@ export default function App() {
         <span>
           © {new Date().getFullYear()} {c.profile.name}
         </span>
+        <nav aria-label={t.footerNav}>
+          <a href={c.profile.links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          {c.profile.links.github && (
+            <a href={c.profile.links.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          )}
+          <a href={`${import.meta.env.BASE_URL}${t.cvFile}`} download>
+            {t.resume}
+          </a>
+          <a href="#top">{t.backToTop} ↑</a>
+        </nav>
       </footer>
     </>
   )
