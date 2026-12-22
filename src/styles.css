@@ -288,7 +288,7 @@ footer a:hover { color: var(--accent); }
 .strap-base { stroke: var(--accent); stroke-width: 16; }
 .strap-stripe { stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-dasharray: 3 7; }
 .id-card { position: absolute; left: 0; top: 0; transform-origin: 50% 0; touch-action: none; cursor: grab; will-change: transform; filter: drop-shadow(0 22px 28px rgba(0,0,0,.45)); }
-[data-theme='light'] .id-card { filter: drop-shadow(0 14px 30px rgba(70, 40, 90, .16)); }
+[data-theme='light'] .id-card { filter: none; }
 .id-card.grabbing { cursor: grabbing; }
 .id-clip { position: absolute; left: 50%; top: -22px; width: 26px; height: 34px; margin-left: -13px; z-index: 2; pointer-events: none; }
 .id-clip::before { content: ''; position: absolute; inset: 0 3px 8px; border-radius: 6px 6px 3px 3px; background: linear-gradient(90deg, #8d8ea0, #e9eaf2 45%, #8d8ea0); border: 1px solid #5b5c6b; }
